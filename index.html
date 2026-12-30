@@ -1,37 +1,269 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Academia Evolution — protótipo Orbit</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a0f1e;color:#fff}header{padding:28px 20px;text-align:center;background:linear-gradient(160deg,#0a0f1e,#818cf833)}h1{margin:6px 0;font-size:34px}.acc{color:#818cf8}.sub{opacity:.85}.badge{display:inline-block;border:1px solid #818cf8;color:#818cf8;padding:4px 10px;border-radius:99px;font-size:13px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;padding:10px 14px;border-radius:12px;cursor:pointer}button.on{background:#818cf8;color:#111;font-weight:700}
-main{max-width:760px;margin:auto;padding:0 16px 40px}.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.svc{padding:14px;border:1px solid #818cf855;border-radius:14px;cursor:pointer}.svc.sel{background:#818cf8;color:#111;font-weight:700}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ffffff33;background:#00000055;color:#fff}.cta{width:100%;background:#818cf8;color:#111;font-weight:800;padding:15px}
-.chat{background:#0b141a;border-radius:16px;padding:14px}.msg{max-width:82%;padding:10px 12px;border-radius:12px;margin:8px 0;background:#1f2c34}.msg.me{margin-left:auto;background:#005c4b}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff1a;padding:12px 0}.stamp{display:inline-flex;width:38px;height:38px;border:2px dashed #818cf8;border-radius:50%;align-items:center;justify-content:center;margin:3px}.stamp.full{background:#818cf8;color:#111}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi div{background:#ffffff0d;padding:16px;border-radius:14px;text-align:center}.kpi b{font-size:26px;color:#818cf8;display:block}small{opacity:.7}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academia Evolution — Barueri | Protótipo Orbit</title>
+<meta name="description" content="Protótipo de site institucional Orbit para a Academia Evolution, Jardim Belval, Barueri: modalidades, planos Gympass/TotalPass e matrícula pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141310;--paper:#faf8f2;--card:#fff;--yel:#f5b800;--yel2:#ffd23e;--red:#d8232a;--mut:#6b675c;--line:#e8e2d2;--dark:#171613;--green:#1faa55}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(23,22,19,.94);backdrop-filter:blur(10px);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;height:70px}.nav .logo{height:52px;width:96px;object-fit:cover;border-radius:10px}
+.nav nav{margin-left:auto;display:flex;gap:24px;font-weight:700;font-size:.95rem}.nav nav a:hover{color:var(--yel2)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--yel);color:#1a1600;border:0;font-weight:800;padding:.9rem 1.5rem;border-radius:99px;transition:.2s;box-shadow:0 10px 24px rgba(245,184,0,.35)}
+.btn:hover{background:var(--yel2);transform:translateY(-2px)}.btn.dark{background:var(--ink);color:#fff;box-shadow:none}.btn.ghost{background:transparent;border:2px solid var(--ink);box-shadow:none}.btn.small{padding:.55rem 1.1rem;font-size:.88rem}
+.hero{padding:132px 0 70px;background:radial-gradient(900px 480px at 85% -10%,#ffe9a8,transparent 60%),var(--paper)}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:.4rem .9rem;font-weight:800;font-size:.82rem}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--green);display:block}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;margin:20px 0}h1 .hl{background:linear-gradient(transparent 62%,var(--yel2) 62%)}
+.hero p{font-size:1.15rem;color:#454137;max-width:54ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.proof{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px}.proof b{font-family:Sora;font-size:1.5rem;display:block}.proof span{color:var(--mut);font-size:.9rem}
+.heroPhoto{position:relative}.heroPhoto>img{border-radius:28px;height:560px;width:100%;object-fit:cover;box-shadow:0 30px 70px rgba(20,19,16,.25)}
+.floatCard{position:absolute;left:-24px;bottom:28px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 18px 44px rgba(20,19,16,.22);max-width:300px}
+.floatCard b{font-family:Sora}.floatCard p{font-size:.9rem;color:var(--mut)}
+.badgePass{position:absolute;right:18px;top:18px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;font-size:.88rem}.badgePass span{color:var(--yel2)}
+section{padding:82px 0}.kicker{color:#a87b00;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;margin:10px 0 14px}.lead{color:var(--mut);max-width:66ch;font-size:1.08rem}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 22px}.tab{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:.65rem 1.2rem;font-weight:800}.tab.sel{background:var(--ink);color:var(--yel2);border-color:var(--ink)}
+.modPanel{display:grid;grid-template-columns:.95fr 1.05fr;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.modPanel img{height:100%;min-height:380px;width:100%;object-fit:cover}.modPanel .txt{padding:40px}
+.modPanel ul{list-style:none;padding:0;margin:18px 0}.modPanel li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}.modPanel li:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--yel);margin-top:9px;flex:none}
+.plans{background:var(--dark);color:#f6f2e7;border-radius:36px;margin:0 14px;padding:76px 0}
+.plans .lead{color:#c9c2ae}.planGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.plan{background:#211f1a;border:1px solid #38342a;border-radius:24px;padding:30px;position:relative}
+.plan.hot{border-color:var(--yel);background:linear-gradient(180deg,#2b2513,#211f1a)}
+.plan .flag{position:absolute;top:-14px;left:24px;background:var(--yel);color:#1a1600;font-weight:800;font-size:.78rem;padding:.3rem .8rem;border-radius:99px}
+.plan h3{font-size:1.35rem}.plan .price{font-family:Sora;font-size:2rem;font-weight:800;margin:14px 0 2px}.plan .price small{font-size:.95rem;color:#c9c2ae}
+.plan ul{list-style:none;padding:0;margin:18px 0 24px}.plan li{padding:8px 0;border-bottom:1px solid #38342a;color:#e6dfca}
+.finder{background:#fff;color:var(--ink);border-radius:24px;padding:30px;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 20px}.chip{background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:.6rem 1.05rem;font-weight:700}.chip.sel{background:var(--yel);border-color:var(--yel)}
+.rec{background:#fff8dd;border:1.5px dashed var(--yel);border-radius:18px;padding:22px}.rec b{font-family:Sora;font-size:1.15rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}.feat .ic{width:52px;height:52px;border-radius:16px;background:#fff3cf;display:grid;place-items:center;margin-bottom:16px}
+.feat h3{font-size:1.15rem;margin-bottom:6px}.feat p{color:var(--mut)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.split img{border-radius:28px;height:480px;width:100%;object-fit:cover}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:24px}
+.hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line)}.hours div:last-child{border:0}
+.flowGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+label{font-weight:800;display:block;margin-top:16px}input,select{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:.85rem 1rem;font:inherit;margin-top:6px}input:focus,select:focus{outline:2px solid var(--yel)}
+.phone{background:#0b141a;border-radius:26px;overflow:hidden;box-shadow:0 26px 60px rgba(20,19,16,.3);color:#e9edef}
+.phone .head{background:#1f2c34;padding:14px 16px;display:flex;gap:12px;align-items:center}.phone .head img{width:44px;height:44px;object-fit:cover;border-radius:50%}
+.phone .head span{color:#8696a0;font-size:.85rem;display:block}
+.chat{padding:18px;min-height:320px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 20% 10%,#12222c,#0b141a 60%)}
+.msg{max-width:86%;padding:10px 13px;border-radius:12px;font-size:.95rem;animation:pop .35s}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.msg.in{background:#1f2c34;align-self:flex-start}.msg.out{background:#005c4b;align-self:flex-end}.msg small{display:block;text-align:right;color:#aebac1;font-size:.72rem}
+.note{font-size:.87rem;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.kpi b{font-family:Sora;font-size:2rem;display:block}.kpi span{color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:18px}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.col i{width:100%;background:linear-gradient(180deg,var(--yel2),#c98f00);border-radius:8px 8px 0 0;display:block;transition:height .8s}.col span{color:var(--mut);font-size:.8rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);text-transform:uppercase;font-size:.74rem;letter-spacing:.1em}
+.pill{display:inline-block;padding:.18rem .65rem;border-radius:99px;font-size:.8rem;font-weight:800;background:#e7f6ec;color:#14713c}.pill.new{background:#fff3cf;color:#8a6400}
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+.stamp{aspect-ratio:1;border:2px dashed #d8cfb2;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#b3a888;background:#fffdf4}
+.stamp.on{background:var(--yel);border:2px solid var(--yel);color:#1a1600}
+footer{background:var(--dark);color:#c9c2ae;padding:52px 0}footer b{color:#fff}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#06351a;font-weight:800;padding:.9rem 1.25rem;border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.vis{opacity:1;transform:none}
+@media(max-width:900px){.nav nav{display:none}.heroGrid,.modPanel,.finder,.split,.flowGrid{grid-template-columns:1fr}.planGrid,.grid3{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.heroPhoto>img{height:420px}.floatCard{left:14px}.plans{margin:0;border-radius:0}section{padding:58px 0}.modPanel .txt{padding:26px}}
 </style></head><body>
-<header><div style="font-size:52px">🏋️</div><span class="badge">Protótipo Orbit · Site com modalidades + WhatsApp</span><h1>Academia Evolution</h1><p class="sub">Barueri · R. Salgueiro 78, Jd. Belval · Seg–Sex 06–22h, Sáb 08–14h<br>@academia.evolution · Gympass & TotalPass · WhatsApp 11 4163-2536</p></header>
-<nav><button class="on" onclick="tab('cliente',this)">Cliente</button><button onclick="tab('dono',this)">Dono</button><button onclick="tab('whats',this)">WhatsApp</button><button onclick="tab('dash',this)">Dashboard</button></nav>
-<main>
-<section id="cliente"><div class="card"><h2>Conhecer / matricular</h2><div class="grid" id="svcs"></div>
-<input id="nome" placeholder="Seu nome"><input id="tel" placeholder="Seu WhatsApp">
-<select id="quando"><option>Hoje</option><option>Amanhã de manhã</option><option>Amanhã à tarde</option><option>Sábado</option></select>
-<textarea id="obs" placeholder="Detalhe do pedido (ex.: modelo, bairro, objetivo)"></textarea>
-<button class="cta" onclick="enviar()">Enviar pedido →</button><p id="ok"></p></div>
-<div class="card"><h3>⭐ Fidelidade</h3><div id="stamps"></div><small>Selinho a cada atendimento confirmado. Benefício definido pela casa (exemplo na demo).</small></div></section>
-<section id="dono" hidden><div class="card"><h2>Painel do dono — fila de hoje</h2><div id="fila"></div></div></section>
-<section id="whats" hidden><div class="card chat"><h2>💬 WhatsApp automático</h2><div id="chat"></div><button onclick="responder()">Cliente responde: “Confirmado!”</button></div></section>
-<section id="dash" hidden><div class="card"><h2>Dashboard da semana <small>(números fictícios da demo)</small></h2><div class="kpi"><div><b id="k1">23</b>pedidos</div><div><b>87%</b>confirmados</div><div><b>9</b>retornos lembrados</div></div><p>Fluxo: cliente pede pelo link → cai organizado aqui → confirmação e lembrete no WhatsApp → retorno programado, sem conversa solta.</p></div></section>
-<p style="text-align:center"><small>Protótipo demonstrativo feito pela Orbit para Academia Evolution. Nenhuma mensagem real é enviada.</small></p>
-</main><script>
-const SVCS=["Musculação", "Gympass", "TotalPass", "Avaliação física"];let sel=SVCS[0],stamps=3;
-let fila=[{n:"Maria (demo)",s:SVCS[0],st:"Novo"},{n:"Carlos (demo)",s:SVCS[1]||SVCS[0],st:"Confirmado"}];
-function tab(id,b){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-function drawSvcs(){svcs.innerHTML=SVCS.map(s=>`<div class="svc ${s==sel?'sel':''}" onclick="sel='${s}';drawSvcs()">${s}</div>`).join('')}
-function drawFila(){filaEl=document.getElementById('fila');filaEl.innerHTML=fila.map((f,i)=>`<div class="row"><span><b>${f.n}</b><br>${f.s} · ${f.st}</span><button onclick="avancar(${i})">Avançar →</button></div>`).join('')||'Fila vazia'}
-function avancar(i){const ordem=["Novo","Confirmado","Em atendimento","Concluído"];let j=ordem.indexOf(fila[i].st);if(j<3)fila[i].st=ordem[j+1];if(fila[i].st=="Concluído"){stamps=Math.min(8,stamps+1);drawStamps()}drawFila()}
-function drawStamps(){stampsEl=document.getElementById('stamps');stampsEl.innerHTML=Array.from({length:8},(_,i)=>`<span class="stamp ${i<stamps?'full':''}">${i<stamps?'★':i+1}</span>`).join('')}
-function enviar(){let n=nome.value||"Cliente";fila.unshift({n,s:sel+" · "+quando.value,st:"Novo"});drawFila();document.getElementById('k1').textContent=+document.getElementById('k1').textContent+1;
-chat.innerHTML=`<div class="msg">Oi, ${n}! Aqui é da Academia Evolution 👋 Recebemos seu pedido: <b>${sel}</b> (${quando.value}). Já confirmamos por aqui e te lembramos antes, tá?</div>`;
-ok.textContent="✅ Pedido enviado! Veja nas abas Dono e WhatsApp como ele chega organizado."}
-function responder(){chat.innerHTML+=`<div class="msg me">Confirmado! 👍</div><div class="msg">Perfeito! Te esperamos. Qualquer mudança é só chamar aqui.</div>`;if(fila[0]){fila[0].st="Confirmado";drawFila()}}
-drawSvcs();drawFila();drawStamps();
-chat.innerHTML=`<div class="msg">Oi! Aqui é da Academia Evolution. Seu horário está chegando — confirma pra gente? Responda <b>SIM</b> 👍</div>`;
+<header><div class="wrap nav"><img class="logo" src="assets/logo.jpg" alt="Academia Evolution"><nav>
+<a href="#modalidades">Modalidades</a><a href="#planos">Planos</a><a href="#estrutura">Estrutura</a><a href="#matricula">Matrícula</a><a href="#painel">Painel do dono</a></nav>
+<a class="btn small" href="#matricula">Começar agora</a></div></header>
+
+<div class="hero"><div class="wrap heroGrid">
+<div><span class="eyebrow"><i></i> Jardim Belval · Barueri · aberta seg–sáb</span>
+<h1>Onde o corpo cansa e a <span class="hl">mente descansa</span></h1>
+<p>A Academia Evolution é a academia do bairro que já aceita <b>Gympass (Wellhub) e TotalPass</b> — agora com site próprio: modalidades, planos e matrícula direto no WhatsApp, sem precisar caçar informação no Instagram.</p>
+<div class="cta"><a class="btn" href="#planos">Ver planos e benefícios</a><a class="btn ghost" href="#modalidades">Conhecer modalidades</a></div>
+<div class="proof">
+<div><b>4,8</b><span>nota no Google · 48 avaliações</span></div>
+<div><b>6h–22h</b><span>seg a sex · sáb 8h–14h</span></div>
+<div><b>Starter</b><span>plano Wellhub que já entra</span></div></div></div>
+<div class="heroPhoto"><img src="assets/fachada.jpg" alt="Fachada da Academia Evolution na Rua Salgueiro, 78">
+<div class="badgePass">Aceitamos <span>Gympass</span> e <span>TotalPass</span></div>
+<div class="floatCard"><b>Rua Salgueiro, 78</b><p>Jardim Belval, Barueri/SP. Fachada real da academia — quem passa na rua reconhece na hora.</p></div></div>
+</div></div>
+
+<section id="modalidades"><div class="wrap reveal">
+<span class="kicker">Modalidades</span><h2>Treino para o seu momento</h2>
+<p class="lead">Musculação é o coração da casa, com treino híbrido, funcional/HIIT e fisiculturismo para quem quer ir além. Toque para explorar:</p>
+<div class="tabs" id="tabs"></div>
+<div class="modPanel"><img id="modImg" src="assets/treino-costas.jpg" alt="Aluno treinando na Academia Evolution">
+<div class="txt"><h3 id="modTitle" style="font-size:1.7rem"></h3><p id="modDesc" style="color:var(--mut);margin-top:8px"></p>
+<ul id="modList"></ul><button class="btn dark" id="modCta">Quero essa modalidade</button></div></div>
+</div></section>
+
+<div class="plans" id="planos"><div class="wrap reveal">
+<span class="kicker" style="color:var(--yel2)">Planos e benefícios</span><h2>Você já pode ter acesso — e nem sabe</h2>
+<p class="lead">A Evolution entra nos planos mais baratos dos dois agregadores. Quem tem benefício da empresa treina sem pagar mensalidade à parte; quem não tem, fecha direto com a academia.</p>
+<div class="planGrid">
+<div class="plan"><h3>Wellhub (Gympass)</h3><div class="price">Starter <small>já dá acesso</small></div>
+<ul><li>Plano mais barato do Wellhub</li><li>Check-in pelo aplicativo</li><li>Musculação e demais modalidades</li></ul>
+<button class="btn planBtn" data-p="Wellhub Starter">Tenho Wellhub</button></div>
+<div class="plan hot"><span class="flag">Mais procurado</span><h3>TotalPass</h3><div class="price">TP GO <small>já dá acesso</small></div>
+<ul><li>Plano de entrada do TotalPass</li><li>Check-in pelo aplicativo</li><li>Também nos planos TP1 em diante</li></ul>
+<button class="btn planBtn" data-p="TotalPass TP GO">Tenho TotalPass</button></div>
+<div class="plan"><h3>Plano direto Evolution</h3><div class="price">Consulte <small>na recepção</small></div>
+<ul><li>Mensal, trimestral ou anual</li><li>Sem depender de benefício da empresa</li><li>Condição especial para aluno indicado</li></ul>
+<button class="btn planBtn" data-p="Plano direto">Quero o plano direto</button></div>
+</div>
+<div class="finder"><div>
+<h3 style="font-size:1.3rem">Descubra seu caminho em 10 segundos</h3>
+<p class="note" style="margin-top:6px">Responda e a gente monta a mensagem certa para o WhatsApp da academia.</p>
+<p style="font-weight:800;margin-top:18px">Você tem benefício da empresa?</p>
+<div class="chips" id="q1"><button class="chip" data-v="Wellhub (Gympass)">Wellhub</button><button class="chip" data-v="TotalPass">TotalPass</button><button class="chip" data-v="nenhum benefício">Nenhum</button><button class="chip" data-v="não sei se tenho benefício">Não sei</button></div>
+<p style="font-weight:800">Seu objetivo principal?</p>
+<div class="chips" id="q2"><button class="chip" data-v="ganhar massa">Ganhar massa</button><button class="chip" data-v="emagrecer">Emagrecer</button><button class="chip" data-v="condicionamento e saúde">Saúde e condicionamento</button><button class="chip" data-v="competir no fisiculturismo">Fisiculturismo</button></div>
+</div>
+<div class="rec"><b id="recTitle">Sua recomendação aparece aqui</b>
+<p id="recTxt" style="margin:8px 0 16px;color:#5c543a">Escolha as duas respostas ao lado. Se tiver Wellhub Starter ou TotalPass TP GO, você provavelmente já pode treinar hoje.</p>
+<button class="btn dark" id="recBtn">Falar com a academia</button></div>
+</div></div></div>
+
+<section id="estrutura"><div class="wrap reveal">
+<span class="kicker">Estrutura e comunidade</span><h2>Academia de bairro, cuidado de verdade</h2>
+<div class="grid3">
+<div class="feat"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6400" stroke-width="2"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div>
+<h3>Equipamentos renovados</h3><p>Leg press 45, agachamento Smith e torre de halteres novos — investimento constante no salão.</p></div>
+<div class="feat"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6400" stroke-width="2"><path d="M12 21c-4-3.5-8-6.6-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 4.4-4 7.5-8 11z"/></svg></div>
+<h3>Nutricionista parceira</h3><p>Atendimento nutricional com desconto especial para alunos, para o resultado acompanhar o treino.</p></div>
+<div class="feat"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6400" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6.4M17.5 15.3c2 .6 3.5 2 4 4.7"/></svg></div>
+<h3>Comunidade que fica</h3><p>Sorteios, cesta de Natal para alunos e aquela turma que vira família — retenção também é pertencimento.</p></div>
+<div class="feat"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6400" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg></div>
+<h3>Armários e vestiários</h3><p>Estrutura completa para treinar antes ou depois do trabalho, sem preocupação.</p></div>
+<div class="feat"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6400" stroke-width="2"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17 10 8h5l3 9M10 8 8.5 5H6"/></svg></div>
+<h3>Bicicletário e loja</h3><p>Chegue de bike, guarde com segurança e resolva suplemento e acessório na lojinha da casa.</p></div>
+<div class="feat"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6400" stroke-width="2"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M8.6 16a5.5 5.5 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.3" fill="#8a6400"/></svg></div>
+<h3>Wi-Fi no salão</h3><p>Playlist, ficha no celular e check-in do benefício sem gastar seus dados.</p></div>
+</div>
+<div class="split" style="margin-top:56px">
+<img src="assets/salao.jpg" alt="Salão de musculação da Academia Evolution">
+<div><span class="kicker">Horários</span><h2>Abre cedo, fecha tarde</h2>
+<p class="lead">Rotina de quem trabalha: dá para treinar antes do expediente, no almoço ou no fim do dia.</p>
+<div class="hours">
+<div><span>Segunda a sexta</span><b>6h às 22h</b></div>
+<div><span>Sábado</span><b>8h às 14h</b></div>
+<div><span>Domingo</span><b>descanso da equipe</b></div>
+<div><span>Endereço</span><b>R. Salgueiro, 78 · Jd. Belval</b></div>
+<div><span>Telefone</span><b>(11) 4163-2536</b></div>
+<div><span>WhatsApp</span><b>(11) 93271-0680</b></div></div>
+</div></div>
+</div></section>
+
+<section id="matricula" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap reveal">
+<span class="kicker">Matrícula pelo WhatsApp · demonstração</span><h2>Do site para a conversa, já organizado</h2>
+<p class="lead">Em vez de “oi, quanto custa?” solto, o aluno chega com plano, modalidade e objetivo definidos. A recepção só confirma. Teste:</p>
+<div class="flowGrid">
+<div class="card">
+<p style="font-weight:800">Como você vai treinar?</p>
+<div class="chips" id="viaChips"><button class="chip" data-v="Wellhub (Gympass)">Wellhub</button><button class="chip" data-v="TotalPass">TotalPass</button><button class="chip" data-v="plano direto da Evolution">Plano direto</button><button class="chip" data-v="aula experimental">Aula experimental</button></div>
+<p style="font-weight:800">Modalidade de interesse</p>
+<div class="chips" id="modChips"></div>
+<label>Seu nome<input id="nome" placeholder="Ex.: Rafael Costa" autocomplete="name"></label>
+<label>Melhor horário para começar<select id="turno"><option>Manhã (6h–11h)</option><option>Almoço (11h–14h)</option><option>Tarde (14h–18h)</option><option>Noite (18h–22h)</option><option>Sábado de manhã</option></select></label>
+<p style="margin-top:22px"><button class="btn" id="sendBtn">Enviar para a Evolution</button></p>
+<p class="note" id="flowMsg" style="margin-top:12px">Demonstração: nada é enviado. Veja a conversa simulada e o painel do dono atualizar.</p>
+</div>
+<div class="phone"><div class="head"><img src="assets/logo.jpg" alt=""><div><b>Academia Evolution</b><span>online · seg–sáb</span></div></div>
+<div class="chat" id="chat"><div class="msg in">Oi! Aqui é a Evolution, do Jardim Belval. Aceitamos Gympass e TotalPass. Me conta como você quer treinar que eu já deixo tudo pronto para sua primeira visita.<small>agora</small></div></div></div>
+</div></div></section>
+
+<section id="painel"><div class="wrap reveal">
+<span class="kicker">Painel do dono · dados fictícios de demonstração</span><h2>Quem chegou pelo site, sem se perder</h2>
+<p class="lead">Leads do site e dos agregadores, check-ins e fidelidade dos alunos numa tela só — para a recepção não depender de memória nem de conversa perdida.</p>
+<div class="kpis">
+<div class="kpi"><b id="kLeads">34</b><span>interessados no mês</span></div>
+<div class="kpi"><b>71%</b><span>vieram de Gympass/TotalPass</span></div>
+<div class="kpi"><b id="kVisitas">19</b><span>primeiras visitas marcadas</span></div>
+<div class="kpi"><b>286</b><span>alunos ativos</span></div></div>
+<div class="flowGrid" style="margin-top:0">
+<div class="card"><h3 style="font-size:1.2rem">Interessados por semana</h3><div class="chart" id="chart"></div>
+<p class="note">Gráfico ilustrativo. Envie o formulário acima e veja a semana atual subir.</p></div>
+<div class="card"><h3 style="font-size:1.2rem">Últimos interessados</h3>
+<table><thead><tr><th>Nome</th><th>Via</th><th>Modalidade</th><th>Status</th></tr></thead><tbody id="leads">
+<tr><td>Camila F.</td><td>TotalPass</td><td>Musculação</td><td><span class="pill">visita marcada</span></td></tr>
+<tr><td>Diego S.</td><td>Wellhub</td><td>Treino híbrido</td><td><span class="pill">visita marcada</span></td></tr>
+<tr><td>Ana Paula</td><td>Plano direto</td><td>Funcional/HIIT</td><td><span class="pill new">aguardando</span></td></tr>
+</tbody></table></div>
+</div>
+<div class="card" style="margin-top:24px"><h3 style="font-size:1.2rem">Fidelidade Evolution — selinhos de presença</h3>
+<p class="note">Exemplo ilustrativo: a cada 12 treinos no mês, o aluno ganha um benefício (avaliação, desconto na loja ou consulta com a nutricionista parceira). Toque nos selinhos para simular:</p>
+<div class="stamps" id="stamps"></div>
+<p><b id="stampTxt"></b> <span class="note" id="stampNote"></span></p></div>
+</div></section>
+
+<footer><div class="wrap">
+<p><b>Academia Evolution</b> · R. Salgueiro, 78, Jardim Belval, Barueri/SP · (11) 4163-2536 · WhatsApp (11) 93271-0680 · @academia.evolution</p>
+<p>Seg–sex 6h–22h · Sáb 8h–14h. Fotos e logo reais da academia (Instagram/Places). Planos de agregadores conforme páginas Wellhub/TotalPass consultadas em dez/2026 — confirme no aplicativo. Protótipo demonstrativo Orbit: painel e conversas fictícios, nenhum dado coletado.</p>
+</div></footer>
+<a class="fab" href="#matricula">Falar no WhatsApp</a>
+<script>
+const MODS=[
+{n:'Musculação',img:'assets/treino-costas.jpg',d:'O coração da Evolution: salão completo para hipertrofia, força e saúde, com acompanhamento da equipe no salão.',l:['Equipamentos renovados: leg press 45 e Smith','Torre de halteres novos','Ficha montada para o seu objetivo']},
+{n:'Treino híbrido',img:'assets/treino-ombro.jpg',d:'Força e condicionamento na mesma sessão, para quem quer desempenho sem abrir mão da massa muscular.',l:['Combina musculação e cardio estruturado','Ideal para sair do platô','Ajustado ao seu nível atual']},
+{n:'Funcional / HIIT',img:'assets/salao.jpg',d:'Treino dinâmico de corpo inteiro para gastar energia, melhorar o fôlego e variar a rotina.',l:['Sessões intensas e objetivas','Trabalha mobilidade e core','Ótimo complemento da musculação']},
+{n:'Fisiculturismo',img:'assets/comunidade.jpg',d:'Ambiente e estrutura para quem leva o shape a sério, com cultura de treino pesado e comunidade que apoia.',l:['Salão pensado para treino de força','Comunidade de atletas do bairro','Nutricionista parceira com desconto']}];
+const $=s=>document.querySelector(s);let selMod=MODS[0].n;
+function showMod(i){const m=MODS[i];selMod=m.n;
+ [...$('#tabs').children].forEach((t,j)=>t.classList.toggle('sel',j===i));
+ $('#modImg').src=m.img;$('#modTitle').textContent=m.n;$('#modDesc').textContent=m.d;
+ $('#modList').innerHTML=m.l.map(x=>`<li>${x}</li>`).join('');
+ [...$('#modChips').children].forEach(c=>c.classList.toggle('sel',c.dataset.v===m.n));}
+$('#tabs').innerHTML=MODS.map((m,i)=>`<button class="tab" data-i="${i}">${m.n}</button>`).join('');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showMod(+t.dataset.i));
+function chips(el,items,cb){el.innerHTML=items.map(v=>`<button class="chip" data-v="${v}">${v}</button>`).join('');
+ el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{el.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');cb&&cb(c.dataset.v);});}
+let selVia=null;
+chips($('#modChips'),MODS.map(m=>m.n),v=>{const i=MODS.findIndex(m=>m.n===v);if(i>=0)showMod(i);});
+document.querySelectorAll('#viaChips .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#viaChips .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');selVia=c.dataset.v;});
+showMod(0);
+$('#modCta').onclick=()=>document.getElementById('matricula').scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('.planBtn').forEach(b=>b.onclick=()=>{
+ const map={'Wellhub Starter':'Wellhub (Gympass)','TotalPass TP GO':'TotalPass','Plano direto':'plano direto da Evolution'};
+ selVia=map[b.dataset.p];
+ document.querySelectorAll('#viaChips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.v===selVia));
+ document.getElementById('matricula').scrollIntoView({behavior:'smooth'});});
+let q1=null,q2=null;
+function bindQ(id,set){document.querySelectorAll(id+' .chip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll(id+' .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');set(c.dataset.v);rec();});}
+bindQ('#q1',v=>q1=v);bindQ('#q2',v=>q2=v);
+function rec(){if(!q1||!q2)return;
+ const via=q1==='nenhum benefício'?'plano direto da Evolution':q1==='não sei se tenho benefício'?'verificação do seu benefício':q1;
+ $('#recTitle').textContent='Caminho recomendado: '+via;
+ $('#recTxt').textContent=(q1.includes('Wellhub')?'Com Wellhub Starter você já entra na Evolution sem mensalidade à parte. ':
+  q1==='TotalPass'?'Com TotalPass TP GO você já entra na Evolution sem mensalidade à parte. ':
+  q1==='não sei se tenho benefício'?'Muita empresa oferece Wellhub ou TotalPass sem o funcionário saber — a recepção ajuda você a conferir em minutos. ':
+  'Sem benefício, o plano direto resolve: a recepção passa valores e condições na hora. ')
+  +`Para ${q2}, a equipe monta sua primeira ficha e agenda sua primeira visita no melhor horário.`;}
+$('#recBtn').onclick=()=>{if(q1&&q1!=='não sei se tenho benefício'&&q1!=='nenhum benefício')selVia=q1;
+ document.querySelectorAll('#viaChips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.v===selVia));
+ document.getElementById('matricula').scrollIntoView({behavior:'smooth'});};
+function msg(txt,out){const d=document.createElement('div');d.className='msg '+(out?'out':'in');d.innerHTML=txt+'<small>agora</small>';$('#chat').appendChild(d);}
+let chartData=[5,7,6,8,9,0];
+function drawChart(){const max=Math.max(...chartData);$('#chart').innerHTML=chartData.map((v,i)=>`<div class="col"><b>${v||''}</b><i style="height:${v/max*80}%"></i><span>sem ${i+1}</span></div>`).join('');}
+drawChart();
+$('#sendBtn').onclick=()=>{
+ const nome=$('#nome').value.trim();
+ if(!selVia||!nome){$('#flowMsg').textContent='Escolha como vai treinar e diga seu nome para a recepção te receber pelo nome.';return;}
+ const first=nome.split(' ')[0];
+ msg(`Oi! Sou ${first}. Quero treinar na Evolution via <b>${selVia}</b>, modalidade <b>${selMod}</b>, no horário: ${$('#turno').value.toLowerCase()}.`,true);
+ setTimeout(()=>msg(`Perfeito, ${first}! Já deixei sua primeira visita pré-agendada. Traga documento e roupa de treino; se for pelo benefício, é só fazer o check-in no aplicativo aqui na porta. A gente se vê na Rua Salgueiro, 78!`),700);
+ const tr=document.createElement('tr');tr.innerHTML=`<td>${nome}</td><td>${selVia}</td><td>${selMod}</td><td><span class="pill new">novo — pelo site</span></td>`;
+ $('#leads').prepend(tr);
+ $('#kLeads').textContent=+$('#kLeads').textContent+1;$('#kVisitas').textContent=+$('#kVisitas').textContent+1;
+ chartData[5]++;drawChart();
+ $('#flowMsg').innerHTML='<b>Enviado na demonstração.</b> A conversa ao lado e o painel do dono abaixo atualizaram sozinhos.';};
+let stamps=8;
+function drawStamps(){$('#stamps').innerHTML=Array.from({length:12},(_,i)=>`<button class="stamp ${i<stamps?'on':''}" data-i="${i}">${i+1}</button>`).join('');
+ document.querySelectorAll('.stamp').forEach(b=>b.onclick=()=>{stamps=+b.dataset.i+1;drawStamps();});
+ $('#stampTxt').textContent=stamps+' de 12 treinos no mês.';
+ $('#stampNote').textContent=stamps>=12?'Benefício liberado: escolha avaliação, desconto na loja ou consulta com a nutricionista parceira.':`Faltam ${12-stamps} treinos para liberar o benefício do mês.`;}
+drawStamps();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('vis')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 </script></body></html>
